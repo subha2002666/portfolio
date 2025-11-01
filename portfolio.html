@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Namaji Subhan | Portfolio</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #020c1b;
+      color: #dbe9ff;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      position: fixed;
+      width: 100%;
+      background: rgba(0, 0, 30, 0.8);
+      padding: 20px 0;
+      display: flex;
+      justify-content: center;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+
+    nav ul li {
+      margin: 0 20px;
+    }
+
+    nav ul li a {
+      color: #00b7ff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+      font-size: 1.1em;
+    }
+
+    nav ul li a:hover, nav ul li a.active {
+      color: #00ffea;
+      text-shadow: 0 0 10px #00ffea;
+    }
+
+    section {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 60px;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro {
+      background: linear-gradient(135deg, #000428, #004e92);
+      animation: gradientMove 10s infinite alternate;
+    }
+
+    @keyframes gradientMove {
+      0% { background: linear-gradient(135deg, #000428, #004e92); }
+      100% { background: linear-gradient(135deg, #001F3F, #0074D9); }
+    }
+
+    .greet {
+      font-size: 1.5em;
+      color: #00b7ff;
+      margin-bottom: 10px;
+      animation: fadeInUp 2s ease;
+    }
+
+    .name {
+      font-size: 3.5em;
+      font-weight: 800;
+      color: #00ffea;
+      text-shadow: 0 0 25px #00b7ff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00b7ff, 0 0 20px #00b7ff; }
+      to { text-shadow: 0 0 25px #00ffea, 0 0 50px #00ffea; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      font-size: 2em;
+      color: #00b7ff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px #00b7ff;
+    }
+
+    .content {
+      max-width: 900px;
+      line-height: 1.6;
+      font-size: 1.1em;
+    }
+
+    .project {
+      margin: 20px 0;
+      border: 1px solid #00b7ff;
+      border-radius: 10px;
+      padding: 20px;
+      background: rgba(0, 20, 50, 0.6);
+      transition: 0.3s;
+    }
+
+    .project:hover {
+      box-shadow: 0 0 20px #00b7ff;
+    }
+
+    .btn {
+      background: #00b7ff;
+      color: #000;
+      padding: 10px 20px;
+      margin-top: 10px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #00ffea;
+      box-shadow: 0 0 10px #00ffea;
+    }
+
+    footer {
+      background: #000428;
+      text-align: center;
+      padding: 20px;
+      color: #00b7ff;
+      font-size: 0.9em;
+    }
+
+    a.link {
+      color: #00ffea;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a.link:hover {
+      text-shadow: 0 0 10px #00ffea;
+    }
+
+    /* Game Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 200;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,20,0.95);
+    }
+
+    #gameCanvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      background: radial-gradient(circle at center, #000010, #000000);
+    }
+
+    #closeGame {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      color: #00ffea;
+      background: none;
+      border: 2px solid #00ffea;
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #closeGame:hover {
+      background: #00ffea;
+      color: #000;
+    }
+
+    #game-info {
+      position: absolute;
+      top: 15px;
+      width: 100%;
+      text-align: center;
+      font-size: 1.3em;
+      color: #00ff00;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="#home" class="active">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="intro">
+    <div class="greet">👋 Hello, I'm</div>
+    <div class="name">Namaji Subhan</div>
+    <p style="color:#dbe9ff; margin-top:15px;">A passionate Computer Science Engineer aspiring to innovate in AI & Web Development.</p>
+  </section>
+
+  <section id="about">
+    <h2>Summary</h2>
+    <div class="content">
+      A highly motivated Computer Science graduate with hands-on basics in Python, Java, C language, and SQL. Passionate about AI, web development, and problem-solving, with a strong eagerness to learn and contribute to innovative projects.
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="content">
+      <p><strong>GATES INSTITUTE OF TECHNOLOGY</strong> — B.Tech in Computer Science & Technology (70%)<br>09/2021 - 04/2025, Gooty</p><br>
+      <p><strong>SSGS JUNIOR AIDED COLLEGE</strong> — Intermediate (MPC) (61%)<br>04/2019 - 07/2021, Guntakal</p><br>
+      <p><strong>DR. RAJENDRA PRASAD MPL SCHOOL</strong> — SSC (83%)<br>06/2018 - 04/2019</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills Summary</h2>
+    <div class="content">
+      <p><strong>Languages:</strong> Python, Java, HTML, CSS, JavaScript</p>
+      <p><strong>Databases:</strong> SQL, PostgreSQL</p>
+      <p><strong>Tools:</strong> Jupyter Notebook, Visual Studio Code, Eclipse</p>
+      <p><strong>Soft Skills:</strong> Problem-solving, Leadership, Teamwork, Time Management</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="content">
+      <div class="project">
+        <strong>Respiratory Disease Classification using Cough Sounds</strong>
+        <p>Developed a Python-based desktop application for respiratory disease prediction using CNN and MFCC features with Tkinter GUI achieving 85%+ accuracy.</p>
+      </div>
+      <div class="project">
+        <strong>Student Management System</strong>
+        <p>A Java-based application for managing student records with CRUD operations and relational database integration.</p>
+      </div>
+      <div class="project">
+        <strong>QR Code Attendance System</strong>
+        <p>Developed with Python, OpenCV, and SQLite to automate attendance marking using QR code scanning with month-wise data storage.</p>
+      </div>
+      <div class="project">
+        <strong>🎮 Operius Clone - Fullscreen Power-Up Edition</strong>
+        <p>A fast-paced HTML5 space shooter game built using Canvas API and JavaScript with double/triple bullet power-ups and scoring system.</p>
+        <button class="btn" onclick="openGame()">Play Game</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="certificates">
+    <h2>Certificates</h2>
+    <div class="content">
+      <p><strong>Cloud Computing — NPTEL (07/2024 - 09/2024)</strong><br>Completed a 12-week course covering IaaS, PaaS, SaaS, virtualization, scalability, and security. Scored 64%.</p><br>
+      <p><strong>Google AI-ML (04/2024 - 06/2024)</strong><br>Completed internship on AI & ML involving EDA, model building, and evaluation with Python libraries.</p><br>
+      <p><strong>Python Fullstack (08/2024 - 03/2025)</strong><br>Full-stack training on Python, Django, Angular, Node.js — developed and deployed scalable web apps.</p>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="content">
+      <p>📞 +91 6303191361</p>
+      <p>📧 <a href="mailto:subhannamaji@gmail.com" class="link">subhannamaji@gmail.com</a></p>
+      <p>🔗 <a href="https://www.linkedin.com/in/namaji-subhan-497980227" target="_blank" class="link">LinkedIn Profile</a></p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Namaji Subhan | Designed with 💙 in Neon Blue Theme
+  </footer>
+
+  <!-- Game Modal -->
+  <div class="modal" id="gameModal">
+    <button id="closeGame" onclick="closeGame()">✖ Exit</button>
+    <canvas id="gameCanvas"></canvas>
+    <div id="game-info">Press SPACE to Start</div>
+  </div>
+
+  <script>
+    // Section fade animation
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      sections.forEach(sec => {
+        const top = window.scrollY;
+        const offset = sec.offsetTop - 400;
+        const height = sec.offsetHeight;
+        if (top >= offset && top < offset + height) sec.classList.add("visible");
+      });
+    });
+
+    // Navbar active link
+    const navLinks = document.querySelectorAll("nav ul li a");
+    window.addEventListener("scroll", () => {
+      let fromTop = window.scrollY;
+      navLinks.forEach(link => {
+        let section = document.querySelector(link.hash);
+        if (section.offsetTop <= fromTop + 200 && section.offsetTop + section.offsetHeight > fromTop + 200) {
+          link.classList.add("active");
+        } else {
+          link.classList.remove("active");
+        }
+      });
+    });
+
+    // --- Game Integration ---
+    let canvas, ctx, infoDisplay;
+    let GAME_WIDTH, GAME_HEIGHT;
+    let gameRunning = false, score = 0, bulletCount = 1, powerActive = false;
+    let player, bullets, enemies, powerUps, keys = {};
+
+    function openGame() {
+      document.getElementById("gameModal").style.display = "block";
+      initGame();
+    }
+
+    function closeGame() {
+      document.getElementById("gameModal").style.display = "none";
+      gameRunning = false;
+      window.location.reload();
+    }
+
+    function initGame() {
+      canvas = document.getElementById("gameCanvas");
+      ctx = canvas.getContext("2d");
+      infoDisplay = document.getElementById("game-info");
+      resizeCanvas();
+
+      window.addEventListener("resize", resizeCanvas);
+      document.addEventListener("keydown", keyDownHandler);
+      document.addEventListener("keyup", keyUpHandler);
+    }
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      GAME_WIDTH = canvas.width;
+      GAME_HEIGHT = canvas.height;
+    }
+
+    function keyDownHandler(e) {
+      keys[e.code] = true;
+      if (e.code === "Space" && !gameRunning) startGame();
+    }
+
+    function keyUpHandler(e) { keys[e.code] = false; }
+
+    class Bullet {
+      constructor(x, y) { this.x = x; this.y = y; this.radius = 3; this.speed = 10; this.color = "lime"; }
+      update() { this.y -= this.speed; }
+      draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.fill(); }
+    }
+
+    class Enemy {
+      constructor(x, y) { this.x = x; this.y = y; this.radius = 15; this.speed = 3; this.color = "#ff004c"; }
+      update() { this.y += this.speed; }
+      draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.fill(); }
+    }
+
+    class PowerUp {
+      constructor(x, y) {
+        this.x = x; this.y = y; this.radius = 10; this.color = "#00ffea"; this.speed = 2;
+        this.type = Math.random() > 0.5 ? "double" : "triple";
+      }
+      update() { this.y += this.speed; }
+      draw() {
+        ctx.fillStyle = this.color; ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#fff"; ctx.font = "12px monospace"; ctx.textAlign = "center";
+        ctx.fillText(this.type === "double" ? "2x" : "3x", this.x, this.y + 4);
+      }
+    }
+
+    function startGame() {
+      bullets = []; enemies = []; powerUps = [];
+      player = { x: GAME_WIDTH / 2, y: GAME_HEIGHT - 80, width: 30, height: 30, speed: 8, color: "#00ffff",
+        draw() { ctx.fillStyle = this.color; ctx.beginPath(); ctx.moveTo(this.x, this.y - this.height / 2);
+        ctx.lineTo(this.x - this.width / 2, this.y + this.height / 2);
+        ctx.lineTo(this.x + this.width / 2, this.y + this.height / 2); ctx.closePath(); ctx.fill(); } };
+      score = 0; bulletCount = 1; powerActive = false; gameRunning = true;
+      infoDisplay.textContent = "Move with Arrows/WASD — Power-Ups Active!";
+      setInterval(() => enemies.push(new Enemy(Math.random() * (GAME_WIDTH - 40) + 20, -20)), 700);
+      setInterval(() => { if (Math.random() < 0.4) powerUps.push(new PowerUp(Math.random() * (GAME_WIDTH - 40) + 20, -10)); }, 10000);
+      setInterval(shootBullets, 200);
+      gameLoop();
+    }
+
+    function shootBullets() {
+      if (!gameRunning) return;
+      if (bulletCount === 1) bullets.push(new Bullet(player.x, player.y - player.height / 2));
+      else if (bulletCount === 2) { bullets.push(new Bullet(player.x - 10, player.y - player.height / 2)); bullets.push(new Bullet(player.x + 10, player.y - player.height / 2)); }
+      else if (bulletCount === 3) { bullets.push(new Bullet(player.x, player.y - player.height / 2)); bullets.push(new Bullet(player.x - 15, player.y - player.height / 2)); bullets.push(new Bullet(player.x + 15, player.y - player.height / 2)); }
+    }
+
+    function activatePowerUp(type) {
+      powerActive = true; bulletCount = type === "double" ? 2 : 3;
+      setTimeout(() => { bulletCount = 1; powerActive = false; }, 5000);
+    }
+
+    function handleInput() {
+      if (keys["ArrowLeft"] || keys["KeyA"]) player.x = Math.max(player.x - player.speed, 0);
+      if (keys["ArrowRight"] || keys["KeyD"]) player.x = Math.min(player.x + player.speed, GAME_WIDTH);
+      if (keys["ArrowUp"] || keys["KeyW"]) player.y = Math.max(player.y - player.speed, 0);
+      if (keys["ArrowDown"] || keys["KeyS"]) player.y = Math.min(player.y + player.speed, GAME_HEIGHT);
+    }
+
+    function gameLoop() {
+      if (!gameRunning) return;
+      ctx.clearRect(0, 0, GAME_WIDTH, GAME_HEIGHT);
+      handleInput();
+
+      // Draw & update player
+      player.draw();
+
+      // Bullets
+      bullets.forEach((b, i) => {
+        b.update();
+        if (b.y < 0) bullets.splice(i, 1);
+        else b.draw();
+      });
+
+      // Enemies
+      enemies.forEach((e, i) => {
+        e.update();
+        if (e.y > GAME_HEIGHT) enemies.splice(i, 1);
+        e.draw();
+
+        // Collision with bullets
+        bullets.forEach((b, bi) => {
+          const dx = e.x - b.x, dy = e.y - b.y;
+          if (Math.sqrt(dx*dx + dy*dy) < e.radius + b.radius) {
+            enemies.splice(i, 1);
+            bullets.splice(bi, 1);
+            score += 10;
+          }
+        });
+
+        // Collision with player
+        const dx = e.x - player.x, dy = e.y - player.y;
+        if (Math.sqrt(dx*dx + dy*dy) < e.radius + 20) {
+          gameRunning = false;
+          infoDisplay.textContent = `💥 Game Over — Score: ${score}`;
+        }
+      });
+
+      // PowerUps
+      powerUps.forEach((p, i) => {
+        p.update();
+        p.draw();
+        const dx = p.x - player.x, dy = p.y - player.y;
+        if (Math.sqrt(dx*dx + dy*dy) < p.radius + 20) {
+          activatePowerUp(p.type);
+          powerUps.splice(i, 1);
+        }
+      });
+
+      // Score display
+      ctx.fillStyle = "#00ffea";
+      ctx.font = "20px monospace";
+      ctx.fillText(`Score: ${score}`, 20, 30);
+
+      requestAnimationFrame(gameLoop);
+    }
+  </script>
+</body>
+</html>
